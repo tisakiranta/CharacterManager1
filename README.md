@@ -76,7 +76,7 @@ Program menjalankan beberapa pengujian berikut:
 
 Berikut merupakan hasil eksekusi program Character Manager melalui terminal Visual Studio Code.
 
-![Screenshot Output Character Manager]!(output.png)
+![Screenshot Output Character Manager](output.png)
 
 ## Cara Menjalankan Program
 
