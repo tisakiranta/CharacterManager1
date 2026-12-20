@@ -7,6 +7,8 @@ Character Manager merupakan aplikasi sederhana berbasis Java yang dikembangkan u
 Project ini menerapkan konsep Object-Oriented Programming (OOP), khususnya Encapsulation, Constructor Overloading, dan Enum. Program dapat membuat objek karakter, menampilkan informasi karakter, menaikkan level, mengatur mana dengan validasi, serta memeriksa status kehidupan karakter menggunakan method `isAlive()`.
 
 ## Struktur Folder Project
+
+```text
 CharacterManager1/
 ├── .gitignore
 ├── README.md
@@ -19,6 +21,8 @@ CharacterManager1/
                 └── model/
                     ├── Character.java
                     └── CharacterType.java
+```
+
 ## Fitur Program
 
 1. **Constructor Overloading**  
@@ -44,7 +48,7 @@ CharacterManager1/
 
 ## Demonstrasi Program
 
-Pada file `Main.java`, program membuat dan menampilkan tiga objek karakter:
+Pada file `Main.java`, program membuat dan menampilkan tiga objek karakter utama:
 
 | Nama | Jenis Karakter | Level | HP |
 |---|---|---:|---:|
@@ -52,22 +56,27 @@ Pada file `Main.java`, program membuat dan menampilkan tiga objek karakter:
 | Merlin | MAGE | 5 | 80 |
 | Athena | ARCHER | 3 | 90 |
 
-Keempat jenis karakter pada enum merupakan pilihan tipe karakter yang tersedia. Namun, pada demonstrasi program ini hanya digunakan tiga jenis karakter, yaitu WARRIOR, MAGE, dan ARCHER.
+Keempat jenis karakter pada enum merupakan pilihan tipe karakter yang tersedia. Namun, pada demonstrasi tiga karakter utama hanya digunakan WARRIOR, MAGE, dan ARCHER.
 
-Program juga menjalankan beberapa pengujian:
+Selain itu, program membuat satu karakter tambahan bernama Raven untuk menguji fitur mana dan `isAlive()`.
 
-- Menampilkan informasi ketiga karakter.
+### Pengujian Program
+
+Program menjalankan beberapa pengujian berikut:
+
+- Menampilkan informasi tiga karakter utama.
 - Menaikkan level Arjuna dari level 1 menjadi level 2.
 - Menambahkan HP Arjuna dari 100 menjadi 110.
-- Mengubah mana Arjuna menjadi 150.
-- Memeriksa status kehidupan Arjuna dengan hasil `true`.
-- Mengubah HP Merlin menjadi 0 dan memeriksa status kehidupannya dengan hasil `false`.
-- Menguji validasi mana menggunakan nilai negatif dan menampilkan pesan kesalahan.
+- Membuat karakter baru bernama Raven dengan tipe MAGE.
+- Mengubah mana Raven menjadi 200.
+- Memeriksa status kehidupan Raven dengan hasil `true`.
+- Menguji validasi mana menggunakan nilai negatif dan menampilkan pesan kesalahan `Mana tidak boleh negatif!`.
 
 ## Screenshot Output Program
 
 Berikut merupakan hasil eksekusi program Character Manager melalui terminal Visual Studio Code.
-![Screenshot Output Character Manager](output.png)
+
+![Screenshot Output Character Manager]!(output.png)
 
 ## Cara Menjalankan Program
 
