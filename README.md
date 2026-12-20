@@ -107,4 +107,5 @@ java -cp D:\JavaTemp Main
 
 Dokumen analisis dan desain TP3 dapat diakses melalui tautan berikut:
 
-[Google Docs – Analisis Desain TP3](https://docs.google.com/document/d/1H1kSqVmylhUJ7km8Ja1zqyYtVCurgs787BVLEGl63nM/edit?usp=sharing)
+[Google Docs – Analisis Desain TP3]
+ https://docs.google.com/document/d/1H1kSqVmylhUJ7km8Ja1zqyYtVCurgs787BVLEGl63nM/edit?usp=sharing
