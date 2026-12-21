@@ -7,7 +7,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 
-import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
@@ -30,7 +29,7 @@ public class MainWindow extends JFrame {
     private JLabel averageLevelLabel;
 
     public MainWindow(CharacterManager manager) {
-        super("Character Manager - TP8");
+        super("Character Manager - TP10");
 
         this.manager = manager;
 
@@ -61,7 +60,6 @@ public class MainWindow extends JFrame {
         refreshList();
     }
 
-    // Memperbarui daftar karakter dan statistik secara dinamis
     private void refreshList() {
 
         cardsPanel.removeAll();
@@ -94,9 +92,7 @@ public class MainWindow extends JFrame {
         JPanel header = new JPanel(new BorderLayout());
 
         header.setBackground(AppTheme.BG_MAIN);
-        header.setBorder(
-            BorderFactory.createEmptyBorder(16, 16, 8, 16)
-        );
+        header.setBorder(AppTheme.HEADER_BORDER);
 
         JLabel title = new JLabel("Character Manager");
 
@@ -122,9 +118,7 @@ public class MainWindow extends JFrame {
         JPanel holder = new JPanel(new BorderLayout());
 
         holder.setBackground(AppTheme.BG_MAIN);
-        holder.setBorder(
-            BorderFactory.createEmptyBorder(8, 8, 8, 8)
-        );
+        holder.setBorder(AppTheme.HOLDER_BORDER);
 
         holder.add(cardsPanel, BorderLayout.NORTH);
 
@@ -144,15 +138,14 @@ public class MainWindow extends JFrame {
             SwingConstants.CENTER
         );
 
-        averageLevelLabel.setFont(AppTheme.FONT_BODY.deriveFont(
-            java.awt.Font.BOLD, 16f
-        ));
+        averageLevelLabel.setFont(
+            AppTheme.FONT_BODY.deriveFont(
+                java.awt.Font.BOLD, 16f
+            )
+        );
 
         averageLevelLabel.setForeground(AppTheme.GOLD);
-
-        averageLevelLabel.setBorder(
-            BorderFactory.createEmptyBorder(12, 5, 12, 5)
-        );
+        averageLevelLabel.setBorder(AppTheme.AVERAGE_BORDER);
 
         listContainer.add(averageLevelLabel, BorderLayout.SOUTH);
 
@@ -176,7 +169,15 @@ public class MainWindow extends JFrame {
         lbl.setOpaque(true);
         lbl.setBorder(AppTheme.CARD_BORDER);
 
-        lbl.setToolTipText(AppTheme.describe(c.getType()));
+        // Mini Challenge: high level character
+        if (c.getLevel() >= AppTheme.HIGH_LEVEL_THRESHOLD) {
+            lbl.setForeground(AppTheme.GOLD);
+            lbl.setFont(AppTheme.FONT_BOLD);
+        }
+
+        lbl.setToolTipText(
+            AppTheme.describe(c.getType())
+        );
 
         lbl.setCursor(
             Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
@@ -194,19 +195,11 @@ public class MainWindow extends JFrame {
         );
 
         legend.setBackground(AppTheme.BG_MAIN);
-
-        legend.setBorder(
-            BorderFactory.createEmptyBorder(8, 8, 8, 16)
-        );
+        legend.setBorder(AppTheme.LEGEND_BORDER);
 
         JLabel head = new JLabel("Legenda Role");
 
-        head.setFont(
-            AppTheme.FONT_BODY.deriveFont(
-                java.awt.Font.BOLD
-            )
-        );
-
+        head.setFont(AppTheme.FONT_BOLD);
         head.setForeground(AppTheme.TEXT_MAIN);
 
         legend.add(head);
