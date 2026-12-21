@@ -3,26 +3,23 @@
 **Universitas Prima Indonesia (UNPRI)**  
 **Program Studi Sistem Informasi**
 
-Repository ini berisi kumpulan tugas praktikum Java Visual yang dikerjakan berdasarkan tahapan sprint. Setiap sprint mengembangkan aplikasi Character Manager dengan menerapkan konsep pemrograman Java, Object-Oriented Programming (OOP), Java Swing, pengelolaan data, serta konsep Model-View-Controller (MVC).
+Repository ini berisi kumpulan tugas praktikum mata kuliah Java Visual yang dikembangkan secara bertahap berdasarkan sprint.
 
 ## Daftar Tugas dan Sprint
 
 ### AP3 — Sprint #1 (TP3)
-
 **Character Manager — Build, Extend & Analyze Class Skeleton**
 
 - Branch: `ap3-sprint-1`
 - [Lihat kode dan dokumentasi AP3 Sprint #1](https://github.com/tisakiranta/CharacterManager1/tree/ap3-sprint-1)
 
 ### AP6 — Sprint #2 (TP5)
-
 **Character Manager — CharacterManager, Analytics & Object Reference**
 
 - Branch: `ap6-sprint-2`
 - [Lihat kode dan dokumentasi AP6 Sprint #2](https://github.com/tisakiranta/CharacterManager1/tree/ap6-sprint-2)
 
 ### AP10 — Sprint #3 (TP8)
-
 **Character Manager — MainWindow, Dynamic Data & MVC Analysis**
 
 - Branch: `ap10-sprint-3`
@@ -32,7 +29,7 @@ Repository ini berisi kumpulan tugas praktikum Java Visual yang dikerjakan berda
 
 Pada TP8, aplikasi Character Manager dikembangkan dari aplikasi berbasis console menjadi aplikasi GUI menggunakan Java Swing. Kelas `MainWindow` dibuat dengan mewarisi (`extends`) kelas `JFrame`. Data karakter ditampilkan secara dinamis menggunakan perulangan `for-each` dan komponen `JLabel`.
 
-Aplikasi juga menampilkan jumlah karakter dan rata-rata level berdasarkan data yang dikelola oleh `CharacterManager`. Dengan adanya tampilan GUI, informasi karakter dapat dilihat secara lebih terstruktur dan mudah dipahami.
+Aplikasi juga menampilkan jumlah karakter dan rata-rata level berdasarkan data yang dikelola oleh `CharacterManager`.
 
 #### Screenshot TP8
 
@@ -72,12 +69,45 @@ Karakter yang ditambahkan pada TP8:
 
 ---
 
-### TP10 — Sprint #4
-
+### AP13 — Sprint #4 (TP10)
 **Character Manager — Component Properties, Theming & MVC Analysis**
 
-Pada TP10, aplikasi Character Manager dikembangkan lebih lanjut dengan memperhatikan pengaturan properti komponen Java Swing, penerapan tema tampilan (theming), serta pemisahan tanggung jawab berdasarkan konsep Model-View-Controller (MVC).
+- Branch: `ap13-sprint-4`
+- [Lihat kode dan dokumentasi AP13 Sprint #4](https://github.com/tisakiranta/CharacterManager1/tree/ap13-sprint-4)
 
-Pengembangan ini berfokus pada penggunaan properti komponen Swing seperti `setForeground()`, `setBackground()`, `setOpaque()`, `setPreferredSize()`, dan pengaturan ukuran jendela menggunakan `pack()`.
+#### Implementasi Theming dan Component Properties
 
-Selain itu, peng
+Pada TP10, aplikasi Character Manager dikembangkan dengan menerapkan pengaturan tampilan komponen GUI menggunakan Java Swing. Pengaturan warna, font, dan border dipusatkan pada kelas `AppTheme` agar tampilan aplikasi lebih konsisten dan mudah dikelola.
+
+Kelas `MainWindow` menggunakan pengaturan dari `AppTheme` untuk menampilkan kartu karakter dengan warna berdasarkan role masing-masing karakter. Selain itu, karakter dengan level 5 atau lebih tinggi mendapatkan penekanan tampilan berupa warna emas dan font tebal.
+
+Pemisahan pengaturan tema ke dalam `AppTheme` membantu mengurangi pengulangan kode serta memudahkan perubahan tampilan aplikasi.
+
+#### Screenshot TP10
+
+**Sebelum Penerapan Theming**
+
+![Screenshot TP10 Sebelum](TP10-sebelum.png)
+
+**Sesudah Penerapan Theming**
+
+![Screenshot TP10 Sesudah](TP10-sesudah.png)
+
+#### Analisis MVC TP10
+
+Dalam penerapan konsep MVC, kelas `Character` dan `CharacterManager` berperan sebagai Model yang menyimpan serta mengelola data karakter. Kelas `MainWindow` berperan sebagai View yang menampilkan informasi karakter melalui komponen GUI. Sementara itu, `AppTheme` membantu mengatur tampilan visual aplikasi agar konsisten.
+
+Dengan pemisahan tersebut, pengelolaan data karakter dan pengaturan tampilan aplikasi menjadi lebih terstruktur serta mudah dikembangkan.
+
+#### Dokumen Analisis TP10
+
+[Google Docs — Analisis Character Manager TP10](https://docs.google.com/document/d/13fL44pyaYmRN8SnUlelZqUbhwFtleaJcuyZHcS7a3II/edit?usp=sharing)
+
+---
+
+## Identitas Mahasiswa
+
+- **Nama:** Tisa Kiranta Br Tarigan
+- **NIM:** 253303621277
+- **Program Studi:** Sistem Informasi
+- **Mata Kuliah:** Java Visual SIH-6406
