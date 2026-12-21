@@ -4,7 +4,6 @@ package com.unpri.charactermanager.view;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
 
 import javax.swing.Box;
@@ -29,7 +28,7 @@ public class MainWindow extends JFrame {
     private JLabel averageLevelLabel;
 
     public MainWindow(CharacterManager manager) {
-        super("Character Manager - TP10");
+        super("Character Manager - TP12");
 
         this.manager = manager;
 
@@ -225,21 +224,30 @@ public class MainWindow extends JFrame {
         return legend;
     }
 
-    private JPanel createStatusPanel() {
+   private JPanel createStatusPanel() {
 
-        JPanel status = new JPanel(
-            new FlowLayout(FlowLayout.LEFT, 16, 6)
-        );
+    JPanel status = new JPanel(new BorderLayout());
 
-        status.setBackground(AppTheme.BG_STATUS);
+    status.setBackground(AppTheme.BG_STATUS);
+    status.setBorder(
+        javax.swing.BorderFactory.createEmptyBorder(6, 16, 6, 16)
+    );
 
-        statusLabel = new JLabel(" ");
+    // Status di sebelah kiri
+    statusLabel = new JLabel(" ");
 
-        statusLabel.setFont(AppTheme.FONT_MONO);
-        statusLabel.setForeground(AppTheme.TEXT_MUTED);
+    statusLabel.setFont(AppTheme.FONT_MONO);
+    statusLabel.setForeground(AppTheme.TEXT_MUTED);
 
-        status.add(statusLabel);
+    // Versi aplikasi di sebelah kanan
+    JLabel versionLabel = new JLabel("v0.5");
 
-        return status;
-    }
+    versionLabel.setFont(AppTheme.FONT_MONO);
+    versionLabel.setForeground(AppTheme.GOLD);
+
+    status.add(statusLabel, BorderLayout.WEST);
+    status.add(versionLabel, BorderLayout.EAST);
+
+    return status;
+}
 }
