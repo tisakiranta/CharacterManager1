@@ -33,7 +33,7 @@ Pada TP8, aplikasi Character Manager dikembangkan dari aplikasi berbasis console
 
 **Sebelum Penambahan Karakter**
 
-Pada kondisi awal, aplikasi menampilkan tiga karakter, yaitu Arjuna, Merlin, dan Athena. Total karakter adalah 3 dengan rata-rata level 4,00.
+Pada kondisi awal, aplikasi menampilkan lima karakter, yaitu Arjuna, Merlin, Athena, Laksmi, dan Bima. Total karakter adalah 5 dengan rata-rata level 5,00.
 
 ![Screenshot TP8 Sebelum](TP8-sebelum.png)
 
