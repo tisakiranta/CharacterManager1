@@ -83,13 +83,30 @@ Kelas `MainWindow` menggunakan pengaturan dari `AppTheme` untuk menampilkan kart
 
 Pemisahan pengaturan tema ke dalam `AppTheme` membantu mengurangi pengulangan kode serta memudahkan perubahan tampilan aplikasi.
 
-#### Screenshot TP10
+### Properti Tambahan
 
-**Sebelum Penerapan Theming**
+Selain penerapan tema, saya menambahkan dua properti
+tambahan pada komponen Swing:
+
+1. **setToolTipText()**
+
+   Digunakan untuk menampilkan informasi tambahan ketika
+   kursor diarahkan ke komponen. Properti ini membantu
+   pengguna memperoleh informasi karakter tanpa membuat
+   tampilan utama terlalu penuh.
+
+2. **setBorder()**
+
+   Digunakan untuk memberikan batas visual pada kartu
+   karakter agar setiap kartu terlihat lebih terstruktur
+   dan mudah dibedakan.
+## Screenshot TP10
+
+### Sebelum Penerapan Theming (v0.3)
 
 ![Screenshot TP10 Sebelum](TP10-sebelum.png)
 
-**Sesudah Penerapan Theming**
+### Sesudah Penerapan Theming (v0.4)
 
 ![Screenshot TP10 Sesudah](TP10-sesudah.png)
 
@@ -99,7 +116,7 @@ Dalam penerapan konsep MVC, kelas `Character` dan `CharacterManager` berperan se
 
 Dengan pemisahan tersebut, pengelolaan data karakter dan pengaturan tampilan aplikasi menjadi lebih terstruktur serta mudah dikembangkan.
 
-#### Dokumen Analisis TP10
+### Dokumen Analisis TP10
 
 [Google Docs — Analisis Character Manager TP10](https://docs.google.com/document/d/13fL44pyaYmRN8SnUlelZqUbhwFtleaJcuyZHcS7a3II/edit?usp=sharing)
 
