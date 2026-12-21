@@ -115,12 +115,9 @@ tambahan pada komponen Swing:
 Dalam penerapan konsep MVC, kelas `Character` dan `CharacterManager` berperan sebagai Model yang menyimpan serta mengelola data karakter. Kelas `MainWindow` berperan sebagai View yang menampilkan informasi karakter melalui komponen GUI. Sementara itu, `AppTheme` membantu mengatur tampilan visual aplikasi agar konsisten.
 
 Dengan pemisahan tersebut, pengelolaan data karakter dan pengaturan tampilan aplikasi menjadi lebih terstruktur serta mudah dikembangkan.
-
 ### Dokumen Analisis TP10
 
 [Google Docs — Analisis Character Manager TP10](https://docs.google.com/document/d/13fL44pyaYmRN8SnUlelZqUbhwFtleaJcuyZHcS7a3II/edit?usp=sharing)
-
----
 
 ## Identitas Mahasiswa
 
