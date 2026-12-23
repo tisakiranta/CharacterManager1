@@ -506,31 +506,31 @@ mvn clean compile
 
 ## 6. Screenshot Aplikasi
 
+## 6. Screenshot Aplikasi
+
 ### 6.1 Live Character Counter
 
 Menampilkan counter nama ketika pengguna mengetik pada kolom nama.
 
-![Live Character Counter](TP19-01-counter.png)
+![Live Character Counter](CharacterManagerFX/screenshots/01-counter.png)
 
 ### 6.2 Card Hover Effect
 
 Menampilkan perubahan tampilan kartu ketika kursor diarahkan ke kartu karakter.
 
-![Card Hover](TP19-02-hover-card.png)
+![Card Hover Effect](CharacterManagerFX/screenshots/02-hover-card.png)
 
 ### 6.3 Selected Character Card
 
 Menampilkan kartu yang dipilih, detail karakter, dan tombol Hapus yang aktif.
 
-![Selected Card](TP19-03-selected-card.png)
+![Selected Character Card](CharacterManagerFX/screenshots/03-selected-card.png)
 
 ### 6.4 Role Filter dan Header Counter
 
 Menampilkan hasil filter karakter berdasarkan role serta jumlah karakter yang ditampilkan dibandingkan jumlah keseluruhan karakter.
 
-![Filter and Header](Tp19-04-filter-header.png)
-
-## 7. Event Handler Map
+![Role Filter dan Header Counter](CharacterManagerFX/screenshots/04-filter-header.png)## 7. Event Handler Map
 
 Event Handler Map menjelaskan hubungan antara event, komponen JavaFX, cara registrasi, dan method yang menangani event.
 
