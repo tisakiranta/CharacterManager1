@@ -2,7 +2,9 @@
 package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.controller.CharacterController;
+import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
+import com.unpri.charactermanager.model.CharacterType;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +16,21 @@ public class CharacterManagerApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+
         CharacterManager manager = new CharacterManager();
+
+        // Data awal untuk pengujian fitur Sprint 8
+        manager.addCharacter(
+                new Character("Arjuna", CharacterType.WARRIOR, 5)
+        );
+
+        manager.addCharacter(
+                new Character("Merlin", CharacterType.MAGE, 8)
+        );
+
+        manager.addCharacter(
+                new Character("Athena", CharacterType.ARCHER, 3)
+        );
 
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource(
@@ -38,4 +54,3 @@ public class CharacterManagerApp extends Application {
         launch(args);
     }
 }
-
