@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.controller.CharacterController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: #10121F;">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #1C2033;"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="CHARACTER MANAGER v0.8"
+                   style="-fx-text-fill: #FFD166; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="headerLabel" text="0 dari 0 karakter"
+                   style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" prefWidth="280"
+              style="-fx-background-color: #1C2033;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="FORM KARAKTER"
+                   style="-fx-text-fill: #FFD166; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+            <Label text="Nama karakter" style="-fx-text-fill: white;"/>
+            <TextField fx:id="nameField"
+                       promptText="Masukkan nama (maks. 20 karakter)"
+                       onAction="#handleSave"
+                       onKeyPressed="#handleNameKey"/>
+
+            <Label fx:id="nameCounter" text="0/20"
+                   style="-fx-text-fill: white;"/>
+
+            <Label text="Role" style="-fx-text-fill: white;"/>
+            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+
+            <Label text="Level" style="-fx-text-fill: white;"/>
+            <Spinner fx:id="levelSpinner" editable="true" maxWidth="Infinity"/>
+
+            <Label fx:id="errorLabel" wrapText="true"
+                   style="-fx-text-fill: #FF6B6B;"/>
+
+            <Button fx:id="saveButton" text="Simpan Karakter"
+                    onAction="#handleSave" maxWidth="Infinity"/>
+
+            <Button fx:id="resetButton" text="Reset Form"
+                    onAction="#handleReset" maxWidth="Infinity"/>
+
+            <Button fx:id="deleteButton" text="Hapus Karakter"
+                    onAction="#handleDelete" maxWidth="Infinity"
+                    disable="true"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filter Role:"
+                       style="-fx-text-fill: white;"/>
+                <ComboBox fx:id="filterCombo"
+                          onAction="#handleFilter"
+                          prefWidth="180"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true"
+                        style="-fx-background: #10121F; -fx-background-color: transparent;">
+                <content>
+                    <FlowPane fx:id="cardsBox"
+                              hgap="15" vgap="15"
+                              prefWrapLength="550"/>
+                </content>
+            </ScrollPane>
+
+            <Label fx:id="detailLabel" text="Pilih karakter untuk melihat detail."
+                   wrapText="true"
+                   style="-fx-text-fill: white;"/>
+
+            <Label fx:id="averageLabel" text="Rata-rata level: 0"
+                   style="-fx-text-fill: #FFD166;"/>
+
+            <Label fx:id="statusLabel" text="Siap."
+                   wrapText="true"
+                   style="-fx-text-fill: #AAB2D5;"/>
+        </VBox>
+    </center>
+
+</BorderPane>
