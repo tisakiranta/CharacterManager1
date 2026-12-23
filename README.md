@@ -389,3 +389,266 @@ Pada Sprint #6, event tombol Simpan masih menggunakan lambda ActionListener agar
 
 Link Google Docs Analisis TP14:
 https://docs.google.com/document/d/1laryMaOZ2D1erM6IhQReMYirsyhEaVT6VrHf1iMZh2U/edit?usp=sharing
+
+
+
+# TP19 – Character Manager Sprint #8
+## JavaFX Event Handling – Version 0.8
+
+**Nama:** Tisa Kiranta Br Tarigan  
+**NIM:** 253303621277  
+**Program Studi:** Sistem Informasi  
+**Mata Kuliah:** Java Visual SIH-6406  
+**Universitas:** Universitas Prima Indonesia (UNPRI)
+
+---
+
+## 1. Deskripsi Proyek
+
+Character Manager v0.8 merupakan pengembangan dari aplikasi Character Manager versi sebelumnya yang menggunakan JavaFX dan FXML.
+
+Pada Sprint #8, pengembangan difokuskan pada penerapan JavaFX Event Handling untuk menangani interaksi pengguna melalui mouse, keyboard, tombol, dan perubahan properti komponen.
+
+Aplikasi ini memungkinkan pengguna mengelola karakter berdasarkan nama, role, dan level. Pengguna juga dapat memilih karakter, melakukan filter berdasarkan role, melihat detail karakter, serta menghapus karakter yang dipilih.
+
+## 2. Teknologi yang Digunakan
+
+- Java JDK 21
+- JavaFX 21.0.2
+- FXML
+- Maven
+- Scene Builder
+- Git dan GitHub
+- Visual Studio Code
+
+## 3. Fitur Aplikasi
+
+Fitur yang dikembangkan pada Sprint #8 meliputi:
+
+1. **Live Character Counter**  
+   Menampilkan jumlah karakter yang diketik pada kolom nama dengan format `n/20`.
+
+2. **Dynamic Save Button**  
+   Tombol Simpan menjadi nonaktif ketika nama kosong dan aktif ketika nama diisi.
+
+3. **Live Error Clearing**  
+   Pesan kesalahan akan dihapus ketika pengguna mulai mengetik kembali.
+
+4. **Card Hover Effect**  
+   Kartu karakter berubah tampilan ketika kursor diarahkan ke kartu.
+
+5. **Card Selection**  
+   Pengguna dapat memilih kartu dan melihat detail karakter.
+
+6. **Double Click to Edit**  
+   Double-click pada kartu akan memasukkan nama karakter ke kolom nama dan memberikan fokus pada kolom tersebut.
+
+7. **Keyboard Shortcut**  
+   Tombol ESC pada kolom nama digunakan untuk mereset form.
+
+8. **Role Filter**  
+   Pengguna dapat menyaring karakter berdasarkan WARRIOR, MAGE, ARCHER, dan HEALER.
+
+9. **Dynamic Header Counter**  
+   Header menampilkan jumlah karakter yang ditampilkan dibandingkan jumlah seluruh karakter.
+
+10. **Delete Selected Character**  
+    Pengguna dapat menghapus karakter yang sedang dipilih. Tombol Hapus hanya aktif ketika terdapat karakter terpilih.
+
+11. **Empty State**  
+    Aplikasi menampilkan pesan ketika tidak terdapat karakter pada hasil filter.
+
+## 4. Struktur Proyek
+
+```text
+CharacterManager1/
+│
+├── README.md
+│
+└── CharacterManagerFX/
+    ├── pom.xml
+    │
+    └── src/
+        └── main/
+            ├── java/
+            │   └── com/unpri/charactermanager/
+            │       ├── CharacterManagerApp.java
+            │       │
+            │       ├── controller/
+            │       │   └── CharacterController.java
+            │       │
+            │       └── model/
+            │           ├── Character.java
+            │           ├── CharacterManager.java
+            │           └── CharacterType.java
+            │
+            └── resources/
+                └── com/unpri/charactermanager/
+                    └── view/
+                        └── CharacterView.fxml
+```
+
+## 5. Cara Menjalankan Aplikasi
+
+Pastikan Java JDK dan Maven sudah terpasang.
+
+Buka terminal pada folder `CharacterManagerFX`, kemudian jalankan:
+
+```bash
+mvn clean javafx:run
+```
+
+Untuk melakukan kompilasi tanpa menjalankan aplikasi:
+
+```bash
+mvn clean compile
+```
+
+## 6. Screenshot Aplikasi
+
+### 6.1 Live Character Counter
+
+Menampilkan counter nama ketika pengguna mengetik pada kolom nama.
+
+![Live Character Counter](TP19-01-counter.png)
+
+### 6.2 Card Hover Effect
+
+Menampilkan perubahan tampilan kartu ketika kursor diarahkan ke kartu karakter.
+
+![Card Hover](TP19-02-hover-card.png)
+
+### 6.3 Selected Character Card
+
+Menampilkan kartu yang dipilih, detail karakter, dan tombol Hapus yang aktif.
+
+![Selected Card](TP19-03-selected-card.png)
+
+### 6.4 Role Filter dan Header Counter
+
+Menampilkan hasil filter karakter berdasarkan role serta jumlah karakter yang ditampilkan dibandingkan jumlah keseluruhan karakter.
+
+![Filter and Header](Tp19-04-filter-header.png)
+
+## 7. Event Handler Map
+
+Event Handler Map menjelaskan hubungan antara event, komponen JavaFX, cara registrasi, dan method yang menangani event.
+
+| No. | Event | Node / Komponen | Registrasi | Handler / Listener |
+|---|---|---|---|---|
+| 1 | ActionEvent | saveButton | FXML onAction | handleSave() |
+| 2 | ActionEvent | nameField | FXML onAction | handleSave() |
+| 3 | ActionEvent | resetButton | FXML onAction | handleReset() |
+| 4 | ActionEvent | deleteButton | FXML onAction | handleDelete() |
+| 5 | ActionEvent | filterCombo | FXML onAction | handleFilter() |
+| 6 | KeyEvent | nameField | FXML onKeyPressed | handleNameKey() |
+| 7 | ChangeListener | nameField.textProperty() | addListener() | Listener pada initialize() |
+| 8 | MouseEvent | Character Card | setOnMouseEntered() | Hover Effect |
+| 9 | MouseEvent | Character Card | setOnMouseExited() | Restore Card Style |
+| 10 | MouseEvent | Character Card | setOnMouseClicked() | selectCard() |
+| 11 | MouseEvent | Character Card | setOnMouseClicked() | Double Click Handling |
+
+### Penjelasan Event Handling
+
+Aplikasi menggunakan tiga pendekatan utama untuk menangani event.
+
+**1. FXML Event Handler**
+
+Event didaftarkan langsung melalui atribut FXML seperti `onAction` dan `onKeyPressed`. Pendekatan ini digunakan untuk tombol Simpan, Reset, Hapus, filter, dan keyboard.
+
+**2. setOnXxx**
+
+Method seperti `setOnMouseEntered()`, `setOnMouseExited()`, dan `setOnMouseClicked()` digunakan untuk menangani interaksi pada kartu karakter yang dibuat secara dinamis.
+
+**3. ChangeListener**
+
+ChangeListener digunakan untuk mengamati perubahan pada `nameField.textProperty()`. Listener memperbarui counter, mengatur status tombol Simpan, dan menghapus pesan error ketika pengguna mengetik.
+
+## 8. Test Case Pengujian Sprint #8
+
+Pengujian dilakukan untuk memastikan seluruh event handling bekerja sesuai dengan kebutuhan aplikasi.
+
+| No. | Aksi Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---:|---|---|---|
+| 1 | Mengarahkan kursor ke kartu | Warna kartu berubah saat hover | Belum diuji |
+| 2 | Mengarahkan kursor keluar dari kartu | Warna kartu kembali normal | Belum diuji |
+| 3 | Mengeklik kartu | Kartu menjadi selected | Belum diuji |
+| 4 | Hover pada kartu terpilih | Warna selected tetap dipertahankan | Belum diuji |
+| 5 | Double-click kartu | Nama masuk ke nameField dan mendapat fokus | Belum diuji |
+| 6 | Mengetik nama | Counter berubah sesuai jumlah karakter | Belum diuji |
+| 7 | Mengosongkan nama | Counter 0/20 dan tombol Simpan nonaktif | Belum diuji |
+| 8 | Mengetik setelah error | Pesan error menghilang | Belum diuji |
+| 9 | Menekan ESC | Form direset | Belum diuji |
+| 10 | Simpan nama kosong | Data ditolak | Belum diuji |
+| 11 | Simpan nama kurang dari 3 karakter | Data ditolak | Belum diuji |
+| 12 | Simpan nama dengan angka | Data ditolak | Belum diuji |
+| 13 | Simpan nama valid | Karakter ditambahkan | Belum diuji |
+| 14 | Simpan nama duplikat | Data duplikat ditolak | Belum diuji |
+| 15 | Memilih filter MAGE | Hanya karakter MAGE ditampilkan | Belum diuji |
+| 16 | Klik Hapus tanpa memilih kartu | Tombol Hapus nonaktif | Belum diuji |
+| 17 | Memilih kartu lalu klik Hapus | Karakter dihapus dari Model | Belum diuji |
+
+**Catatan:** Kolom hasil aktual harus diperbarui setelah seluruh test case benar-benar dijalankan.
+
+## 9. Regression Test – v0.7
+
+Regression testing dilakukan untuk memastikan fungsi sebelumnya tetap berjalan setelah pengembangan ke versi 0.8.
+
+| No. | Fitur | Hasil yang Diharapkan | Hasil Aktual |
+|---:|---|---|---|
+| 1 | Validasi nama kosong | Nama kosong ditolak | Belum diuji |
+| 2 | Panjang nama minimum | Nama kurang dari 3 karakter ditolak | Belum diuji |
+| 3 | Panjang nama maksimum | Nama lebih dari 20 karakter ditolak | Belum diuji |
+| 4 | Validasi format nama | Nama dengan angka ditolak | Belum diuji |
+| 5 | Validasi duplikat | Nama duplikat ditolak | Belum diuji |
+| 6 | Validasi level | Level di luar rentang ditolak | Belum diuji |
+| 7 | Batas level Mage | Level Mage di atas 60 ditolak | Belum diuji |
+| 8 | Tambah karakter | Karakter valid berhasil ditambahkan | Belum diuji |
+| 9 | Rata-rata level | Statistik diperbarui | Belum diuji |
+| 10 | Tampilan daftar | Karakter ditampilkan pada daftar | Belum diuji |
+
+## 10. Custom Feature
+
+Fitur tambahan yang dikembangkan adalah **Double Click to Edit**.
+
+Pengguna dapat melakukan double-click pada kartu karakter untuk memasukkan nama karakter ke kolom nama secara otomatis.
+
+Setelah nama dimasukkan, aplikasi memberikan fokus pada kolom nama agar pengguna dapat melanjutkan interaksi.
+
+Fitur ini mempermudah pengguna dalam memilih karakter dan menggunakan kembali nama karakter tanpa harus mengetiknya secara manual.
+
+## 11. Implementasi MVC
+
+Aplikasi menggunakan pola Model-View-Controller (MVC).
+
+- **Model:** Mengelola data karakter, tipe karakter, penambahan, pencarian, dan penghapusan karakter.
+- **View:** Menampilkan antarmuka aplikasi melalui file FXML.
+- **Controller:** Menangani event dari pengguna dan menghubungkan View dengan Model.
+
+Filter karakter menggunakan method `findByType()` pada Model, sedangkan penghapusan karakter menggunakan method `removeCharacter(String)` pada Model.
+
+Pemisahan tanggung jawab tersebut membantu menjaga struktur aplikasi agar lebih terorganisasi.
+
+## 12. Kesimpulan
+
+Pada Sprint #8, aplikasi Character Manager dikembangkan dengan menambahkan berbagai mekanisme JavaFX Event Handling. Implementasi meliputi ActionEvent, MouseEvent, KeyEvent, dan ChangeListener.
+
+Pengembangan ini membuat aplikasi menjadi lebih interaktif melalui live counter, efek hover, pemilihan kartu, filter karakter, shortcut keyboard, dan penghapusan karakter terpilih.
+
+Melalui pengujian dan regression testing, diharapkan fitur baru dapat berjalan dengan baik tanpa mengganggu fungsi yang telah dibuat pada versi sebelumnya.
+
+## 13. Dokumentasi Analisis Google Docs
+
+**Judul dokumen:** JavaVisual_TP19_253303621277_Tisa_Kiranta_Br_Tarigan
+
+**Link Google Docs:** [(https://docs.google.com/document/d/1ML8BGn8kOrFnZKF649xr9ajc3Cn8CK_05QgXP2ysTB0/edit?usp=sharing)]
+
+Dokumen analisis membahas JavaFX Event Model, perbandingan metode registrasi event, event capturing dan bubbling, EventHandler dan ChangeListener, tanggung jawab MVC, serta Sequence Diagram proses penyimpanan karakter.
+
+---
+
+**Repository GitHub:** https://github.com/tisakiranta/CharacterManager1
+
+**Branch:** tp19-ap26-individu
+
+**Versi Aplikasi:** 0.8
